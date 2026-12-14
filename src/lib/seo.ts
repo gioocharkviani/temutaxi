@@ -17,6 +17,7 @@ import {
   getRegisterDictionary,
   getTariffsDictionary,
 } from "@/i18n/dictionaries";
+import { DEFAULT_RATING_CONTENT } from "@/lib/rating/content";
 
 export const SEO_TAG = "seo";
 
@@ -25,6 +26,7 @@ export const SEO_PAGE_PATHS: Record<SeoPageKey, string> = {
   tariffs: "/tariffs",
   register: "/register",
   rating: "/leaderboard",
+  referral: "/referral",
   privacy: "/privacy",
 };
 
@@ -51,13 +53,38 @@ async function defaultTexts(
       title: dict.rating.metaTitle,
       description: dict.rating.metaDescription,
     },
+    referral: {
+      title: dict.referral.metaTitle,
+      description: dict.referral.metaDescription,
+    },
     privacy: privacy.meta,
   };
 }
 
+/** The visible H1 of each page: what a title or description left empty falls back to. */
+async function pageHeading(lang: Locale, page: SeoPageKey): Promise<string> {
+  const [dict, tariffs, register, privacy] = await Promise.all([
+    getDictionary(lang),
+    getTariffsDictionary(lang),
+    getRegisterDictionary(lang),
+    getPrivacyDictionary(lang),
+  ]);
+  const headings: Record<SeoPageKey, string> = {
+    home: `${dict.hero.title} ${dict.hero.titleAccent}`,
+    tariffs: tariffs.title,
+    register: register.title,
+    rating: DEFAULT_RATING_CONTENT[lang].pageTitle,
+    referral: dict.referral.title,
+    privacy: privacy.title,
+  };
+  return headings[page];
+}
+
 async function defaultSeo(): Promise<SeoSettings> {
   const [ka, en, ru] = await Promise.all(locales.map(defaultTexts));
-  const page = (key: SeoPageKey) => ({ ka: ka[key], en: en[key], ru: ru[key] });
+  const pages = Object.fromEntries(
+    (Object.keys(SEO_PAGE_PATHS) as SeoPageKey[]).map((key) => [key, { ka: ka[key], en: en[key], ru: ru[key] }]),
+  ) as SeoSettings["pages"];
   return {
     siteUrl: "https://temutaxi.ge",
     siteName: "TemuTaxi",
@@ -67,14 +94,20 @@ async function defaultSeo(): Promise<SeoSettings> {
     yandexVerification: "",
     indexing: true,
     hiddenPages: [],
-    pages: {
-      home: page("home"),
-      tariffs: page("tariffs"),
-      register: page("register"),
-      rating: page("rating"),
-      privacy: page("privacy"),
-    },
+    pages,
   };
+}
+
+/** Pages added after the settings were saved, and any language missing from them, start from the default texts. */
+async function withNewPages(stored: SeoSettings): Promise<SeoSettings> {
+  const defaults = await defaultSeo();
+  const pages = Object.fromEntries(
+    (Object.keys(SEO_PAGE_PATHS) as SeoPageKey[]).map((key) => [
+      key,
+      Object.fromEntries(locales.map((lang) => [lang, stored.pages?.[key]?.[lang] ?? defaults.pages[key][lang]])),
+    ]),
+  ) as SeoSettings["pages"];
+  return { ...stored, pages };
 }
 
 export async function getSeo(): Promise<SeoSettings> {
@@ -87,7 +120,7 @@ export async function getSeo(): Promise<SeoSettings> {
     const stored = await db
       .getRepository(SiteSettingsEntity)
       .findOneBy({ id: 1 });
-    if (stored?.seo) return stored.seo;
+    if (stored?.seo) return withNewPages(stored.seo);
   } catch (error) {
     console.error("SEO settings could not be read from the database", error);
   }
@@ -122,7 +155,11 @@ export async function pageMetadata(
   page: SeoPageKey,
 ): Promise<Metadata> {
   const seo = await getSeo();
-  const { title, description } = seo.pages[page][lang];
+  // A field left empty in the admin panel shows the page heading, never an empty tag.
+  const text = seo.pages[page][lang];
+  const heading = text.title.trim() && text.description.trim() ? "" : await pageHeading(lang, page);
+  const title = text.title.trim() || heading;
+  const description = text.description.trim() || heading;
   const address = (l: Locale) => `/${l}${SEO_PAGE_PATHS[page]}`;
   const image = seo.ogImage || `/og-${lang}.png`;
 

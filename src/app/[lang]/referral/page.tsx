@@ -3,18 +3,14 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { ReferralGenerator } from "@/components/ReferralGenerator";
 import { SiteHeader } from "@/components/SiteHeader";
-import { hasLocale, locales } from "@/i18n/config";
+import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/referral">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  const { referral } = await getDictionary(lang);
-  return {
-    title: referral.metaTitle,
-    description: referral.metaDescription,
-    alternates: { canonical: `/${lang}/referral`, languages: Object.fromEntries(locales.map((l) => [l, `/${l}/referral`])) },
-  };
+  return pageMetadata(lang, "referral");
 }
 
 export default async function ReferralPage({ params }: PageProps<"/[lang]/referral">) {

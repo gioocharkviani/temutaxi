@@ -18,6 +18,7 @@ const PAGES: { key: SeoPageKey; label: string }[] = [
   { key: "register", label: "რეგისტრაცია" },
   { key: "tariffs", label: "ტარიფები" },
   { key: "rating", label: "ლიდერბორდი" },
+  { key: "referral", label: "რეფერალური ლინკი" },
   { key: "privacy", label: "Privacy Policy" },
 ];
 

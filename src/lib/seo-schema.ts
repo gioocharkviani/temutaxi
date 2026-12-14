@@ -7,6 +7,7 @@ export const SEO_PAGE_KEYS = [
   "tariffs",
   "register",
   "rating",
+  "referral",
   "privacy",
 ] as const;
 
@@ -63,6 +64,7 @@ export const seoSchema = z.object({
     tariffs: seoPage,
     register: seoPage,
     rating: seoPage,
+    referral: seoPage,
     privacy: seoPage,
   }),
 });
