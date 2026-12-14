@@ -68,11 +68,12 @@ const en = {
     items: [
       {
         title: "Fully online",
-        body: "Apply from your phone, tablet or computer — no extra bureaucracy.",
+        body: "Complete 5 simple steps from your smartphone or computer. You don't have to visit the office, but you're welcome at 41 David Guramishvili Ave if you prefer.",
       },
       {
         title: "Fast start",
-        body: "If your details are correct, registration is usually completed quickly.",
+        body: "Our manager checks your application and calls you back. With complete details, activating Yandex Pro and starting work is quick.",
+        // TODO(owner): add the typical time, e.g. "same day", if true
       },
       {
         title: "Personal support",
@@ -80,7 +81,7 @@ const en = {
       },
       {
         title: "All of Georgia",
-        body: "Registration is available in Tbilisi, Batumi and across the country.",
+        body: "We register drivers from Tbilisi, Batumi and any city in Georgia. You apply online, and our Tbilisi office and WhatsApp manager answer your questions.",
       },
       {
         title: "Bonuses & promos",
@@ -164,12 +165,12 @@ const en = {
     title: "Frequently asked questions",
     items: [
       {
-        q: "How long does registration take?",
-        a: "If all information is filled in correctly, registration is usually completed quickly.",
+        q: "What happens after I send the application?",
+        a: "Our manager checks your details and calls you. If everything is complete and correct, we help you activate your Yandex Pro account and you can start taking orders.",
       },
       {
-        q: "Can I register from my phone?",
-        a: "Yes, you can submit your application from your phone, tablet or computer.",
+        q: "Can I register from my smartphone?",
+        a: "Yes. The form works on any phone: in 5 steps you enter your personal details, driving licence, car and tariff. If anything is unclear, message us on WhatsApp: +995 598 16 07 16.",
       },
       {
         q: "Is TemuTaxi an official Yandex partner?",
@@ -177,7 +178,7 @@ const en = {
       },
       {
         q: "Is registration available only in Batumi?",
-        a: "No. Registration is available in Tbilisi, Batumi and across Georgia.",
+        a: "No. We register drivers from Tbilisi, Batumi and any city in Georgia. You apply online, and our Tbilisi office and WhatsApp manager answer your questions.",
       },
       {
         q: "Can I register in Yandex Pro?",
@@ -196,7 +197,7 @@ const en = {
   contact: {
     label: "Contact",
     title: "Have a question? We’re here to help",
-    note: "Registration is available in Tbilisi, Batumi and across Georgia.",
+    note: "We register drivers from Tbilisi, Batumi and any city in Georgia. You apply online, and our Tbilisi office and WhatsApp manager answer your questions.",
     office: "Office number",
     whatsapp: "WhatsApp manager",
     email: "Email",
