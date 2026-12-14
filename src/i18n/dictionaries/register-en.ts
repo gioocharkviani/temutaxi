@@ -112,15 +112,77 @@ const registerEn = {
     appsTitle: "Next step: install Yandex Pro",
     appsBody: "You will receive orders in the Yandex Pro app. Install it now and sign in with the phone number from your application.",
   },
-  /** Text below the form. Body strings may hold [text](/path) links. */
+  /** Text below the form. Strings may hold [text](/path) links. */
   info: {
-    // TODO(content): documents list (from the form fields), the 5 steps, what happens next, tariffs, questions
     sections: [
-      { id: "documents", title: "What you need to register", body: ["The form asks for these details."] },
-      { id: "steps", title: "Registration in 5 steps", body: ["The form has 5 short steps."] },
-      { id: "after", title: "What happens after you apply", body: ["Our manager checks your application and calls you."] },
+      {
+        id: "documents",
+        title: "What you need for Yandex Pro driver registration",
+        body: [
+          "Yandex Pro driver registration with TemuTaxi starts with the online form above. You don’t upload photos or scans at this stage: you type in your details, and our manager goes through them with you by phone.",
+          "Have these at hand before you start:",
+        ],
+        // TODO(owner): any documents the manager asks for after the call (photos, car registration certificate, ID)
+        list: [
+          "Personal and contact details: your full name, a phone number you answer and the city you want to work in.",
+          "Driving licence: its series and number, the date of issue and the expiry date.",
+          "Car details: brand, model, year of manufacture, colour, VIN code and plate number.",
+          "Tariff: you choose it in the last step, from the tariffs your car fits.",
+          "The phone number of the person who referred you, if someone did. This field is optional, and the number stays with us: it is not sent to Yandex.",
+        ],
+      },
+      {
+        id: "steps",
+        title: "Registration in 5 steps",
+        body: ["The form is split into short steps, so it is as easy to fill in on a phone as on a computer."],
+        ordered: true,
+        list: [
+          "Personal and contact details. Enter your name, phone number and city, so our manager knows how to reach you.",
+          "Driving licence. Type in the series and number of your licence and its issue and expiry dates.",
+          "Car details. Start typing the brand and model and pick from the suggestions, then add the year, colour, VIN code and plate number.",
+          "Tariff and sending. The form shows which tariffs fit your car. Choose one, agree to the processing of your data for this registration and send the application.",
+          "The manager’s call. Wait for our manager to call you, and once your details are confirmed you can start working.",
+        ],
+      },
+      {
+        id: "after",
+        title: "What happens after you apply",
+        body: [
+          "Our manager checks your details and calls you. If everything is complete and correct, we help you activate your Yandex Pro account and you can start taking orders.",
+          "Keep your phone nearby after sending the form. If your car isn’t in our list yet, you can still apply: the manager checks the car and tells you which tariffs it fits.",
+        ],
+      },
+      {
+        id: "cities",
+        title: "Registration from any city in Georgia",
+        body: [
+          "We register drivers from Tbilisi, Batumi and any city in Georgia. You apply online, and our Tbilisi office and WhatsApp manager answer your questions.",
+          "In the form you can choose Tbilisi, Batumi, Kutaisi, Rustavi, Gori, Zugdidi, Poti, Telavi, Mtskheta or Khashuri as your city of work. If you drive in the capital or on the coast, read more on the [Tbilisi](/cities/tbilisi) and [Batumi](/cities/batumi) pages.",
+        ],
+      },
+      {
+        id: "app",
+        title: "The Yandex Pro app",
+        body: [
+          "Orders come through Yandex Pro, the driver app for Android and iPhone. You can install it in advance from [Google Play](https://play.google.com/store/apps/details?id=ru.yandex.taximeter) or the [App Store](https://apps.apple.com/app/yandex-pro/id1496904594), and we help you activate your account after the manager’s call.",
+        ],
+      },
+      {
+        id: "tariffs",
+        title: "Which tariff can my car work in?",
+        body: [
+          "It depends on the car’s brand, model and year. Economy, Comfort, Comfort+, Electro, Minivan and Business each have their own requirements, and the final decision is made by Yandex Go. Check your car and see every requirement on the [tariffs page](/tariffs).",
+        ],
+      },
+      {
+        id: "questions",
+        title: "Questions?",
+        body: [
+          "Call [+995 598 16 07 16](tel:+995598160716) or write to the same number on [WhatsApp](https://wa.me/995598160716): the manager will help with the form, your car or the tariffs.",
+          "Our office is at 41 David Guramishvili Ave, Tbilisi. The address, map and all contact details are on the [contact page](/contact). Your details are used only for this registration; see the [privacy policy](/privacy).",
+        ],
+      },
     ] as PageSection[],
-    contact: "Questions? [Contact us](/contact).",
   },
 };
 

@@ -1,7 +1,8 @@
 // Text of the contact, about and city pages. Body strings may hold links written as [text](/path):
 // a path that starts with "/" gets the page's language in front of it; https:// links open in a new tab.
 
-export type PageSection = { id: string; title: string; body: string[]; list?: string[] };
+/** `list` is shown after the paragraphs; `ordered` numbers it (for steps). */
+export type PageSection = { id: string; title: string; body: string[]; list?: string[]; ordered?: boolean };
 
 export type ContentPage = {
   meta: { title: string; description: string };

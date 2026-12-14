@@ -9,7 +9,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
 import { Breadcrumbs } from "@/components/StructuredData";
 import { RegisterForm } from "@/components/register/RegisterForm";
-import { RichText, Sections } from "@/components/content/ContentPage";
+import { Sections } from "@/components/content/ContentPage";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/register">): Promise<Metadata> {
   const { lang } = await params;
@@ -50,11 +50,8 @@ export default async function RegisterPage({ params }: PageProps<"/[lang]/regist
               <RegisterForm t={t} names={names} lang={lang} />
             </Suspense>
           </div>
-          <div className="mt-20 space-y-12">
+          <div className="mt-20">
             <Sections sections={t.info.sections} lang={lang} />
-            <p className="max-w-3xl text-lg leading-relaxed text-ink-2">
-              <RichText text={t.info.contact} lang={lang} />
-            </p>
           </div>
         </div>
       </main>

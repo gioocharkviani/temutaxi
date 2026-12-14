@@ -138,7 +138,19 @@ export function Sections({ sections, lang }: { sections: PageSection[]; lang: Lo
               <RichText text={paragraph} lang={lang} />
             </p>
           ))}
-          {section.list && (
+          {section.list && section.ordered && (
+            <ol className="mt-5 space-y-4">
+              {section.list.map((item, i) => (
+                <li key={i} className="flex gap-4 leading-relaxed text-ink-2">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-brand text-sm font-bold text-ink">{i + 1}</span>
+                  <span className="pt-1">
+                    <RichText text={item} lang={lang} />
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+          {section.list && !section.ordered && (
             <ul className="mt-4 space-y-2.5">
               {section.list.map((item, i) => (
                 <li key={i} className="flex gap-3 leading-relaxed text-ink-2">
