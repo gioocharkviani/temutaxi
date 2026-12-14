@@ -11,7 +11,7 @@ export const site = {
     address: {
       ka: "დავით გურამიშვილის გამზ. 41, თბილისი 0178",
       en: "41 David Guramishvili Ave, Tbilisi 0178, Georgia",
-      ru: "просп. Давида Гурамишвили, 41, Тбилиси 0178, Грузия",
+      ru: "пр. Давида Гурамишвили, 41, Тбилиси 0178",
     },
   },
   copyrightYear: 2026,
