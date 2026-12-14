@@ -257,8 +257,7 @@ const en = {
   whereWeWork: {
     label: "Where we work",
     title: "Tbilisi, Batumi and all of Georgia",
-    // TODO(content): two or three sentences; drivers from other cities register online
-    text: "Register with TemuTaxi from any city in Georgia.",
+    text: "TemuTaxi registers taxi drivers in Tbilisi, where our office is, and in Batumi. Drivers from Kutaisi, Rustavi or any other city in Georgia apply online in the same 5 steps. Read more about work in your city:",
     tbilisi: "Taxi driver job in Tbilisi",
     batumi: "Yandex Go driver in Batumi",
   },
