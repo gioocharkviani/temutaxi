@@ -13,8 +13,12 @@ export function proxy(request: NextRequest) {
   );
   if (hasPrefix) return;
 
+  // Temporary (307) on purpose: the target depends on the visitor's saved language, so a browser or CDN
+  // must not remember it. Without that cookie (search engines) it is always /ka.
   request.nextUrl.pathname = `/${getLocale(request)}${pathname}`;
-  return NextResponse.redirect(request.nextUrl);
+  const response = NextResponse.redirect(request.nextUrl);
+  response.headers.set("Cache-Control", "private, no-store");
+  return response;
 }
 
 export const config = {

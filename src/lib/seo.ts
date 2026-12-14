@@ -30,6 +30,19 @@ export const SEO_PAGE_PATHS: Record<SeoPageKey, string> = {
   privacy: "/privacy",
 };
 
+/**
+ * When each page's own text last changed in the code, for the sitemap's lastmod.
+ * Update the date when you change a page's content. Pages edited in the admin panel also use the save date.
+ */
+export const CONTENT_UPDATED: Record<SeoPageKey, string> = {
+  home: "2026-12-15",
+  tariffs: "2026-12-15",
+  register: "2026-12-15",
+  rating: "2026-12-15",
+  referral: "2026-12-15",
+  privacy: "2026-12-15",
+};
+
 const OG_LOCALES: Record<Locale, string> = {
   ka: "ka_GE",
   en: "en_US",
