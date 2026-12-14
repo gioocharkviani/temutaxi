@@ -20,13 +20,13 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/privacy">)
 }
 
 // Company and contact details come from one place, so the policy always matches the rest of the site.
-const details = {
-  company: site.company.name,
+const details = (lang: Locale) => ({
+  company: site.company.name[lang],
   companyId: site.company.id,
-  address: site.company.address,
+  address: site.company.address[lang],
   email: site.email,
   phone: `+995 ${site.phone.display}`,
-};
+});
 
 export default async function PrivacyPage({ params }: PageProps<"/[lang]/privacy">) {
   const { lang } = await params;
@@ -59,7 +59,7 @@ async function PrivacyContent({ lang, t }: { lang: Locale; t: PrivacyDictionary 
   await connection();
   const { text, updatedAt } = await getPrivacyPage(lang);
 
-  const body = fill(text.body, details);
+  const body = fill(text.body, details(lang));
   const headings = richTextHeadings(body, "section");
 
   // The text keeps a comfortable reading width; on wide screens a table of contents fills the rest of the container.

@@ -2,10 +2,12 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { site } from "@/config/site";
+import { fill } from "@/i18n/fill";
 import { AppLinks } from "./AppLinks";
 import { Logo } from "./Logo";
 
 export function Footer({ lang, t, nav, apps }: { lang: Locale; t: Dictionary["footer"]; nav: Dictionary["nav"]; apps: Dictionary["apps"] }) {
+  const company = site.company.name[lang];
   const links = [
     { href: `/${lang}#roles`, label: nav.roles },
     { href: `/${lang}/tariffs`, label: nav.tariffs },
@@ -22,11 +24,11 @@ export function Footer({ lang, t, nav, apps }: { lang: Locale; t: Dictionary["fo
           <Logo lang={lang} inverted />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-on-dark-muted">{t.tagline}</p>
           <address className="mt-6 text-sm not-italic leading-relaxed text-faint">
-            <strong className="text-on-dark-muted">{site.company.name}</strong>
+            <strong className="text-on-dark-muted">{company}</strong>
             <br />
-            ID: {site.company.id}
+            {t.companyId}: {site.company.id}
             <br />
-            {site.company.address}
+            {site.company.address[lang]}
           </address>
           <Link href={`/${lang}/privacy`} className="mt-4 inline-block text-sm text-on-dark-muted underline underline-offset-4 transition hover:text-brand">
             {t.policy}
@@ -62,9 +64,9 @@ export function Footer({ lang, t, nav, apps }: { lang: Locale; t: Dictionary["fo
 
       <div className="border-t border-dark-2">
         <div className="mx-auto flex max-w-site flex-col gap-3 px-4 py-6 text-xs text-faint sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-          <p>{t.disclaimer}</p>
+          <p>{fill(t.disclaimer, { company: `${company} (${t.companyId} ${site.company.id})` })}</p>
           <div className="flex shrink-0 flex-col gap-1 md:items-end">
-            <p>© {site.copyrightYear} {site.company.name}. {t.rights}</p>
+            <p>© {site.copyrightYear} {company}. {t.rights}</p>
             <p>
               {t.madeBy}{" "}
               <a href="https://bytz.ge" target="_blank" rel="noopener" className="font-semibold text-on-dark-muted transition hover:text-brand">

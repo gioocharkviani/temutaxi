@@ -242,8 +242,10 @@ const en = {
   },
   footer: {
     tagline: "Official Yandex partner in Georgia for taxi driver registration.",
+    /** {company} is replaced with the company name and ID */
     disclaimer:
-      "This website is operated by Company LLC and is not the official website of Yandex Go.",
+      "This website is operated by {company} and is not the official website of Yandex Go.",
+    companyId: "ID",
     policy: "Privacy policy",
     rights: "All rights reserved.",
     madeBy: "Website by",
