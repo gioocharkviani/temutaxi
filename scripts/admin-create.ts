@@ -17,13 +17,22 @@ async function main() {
   const existing = await users.findOneBy({ username });
 
   if (existing) {
-    await users.update(existing.id, { passwordHash: await hashPassword(password), failedAttempts: 0, lockedUntil: null });
+    await users.update(existing.id, {
+      passwordHash: await hashPassword(password),
+      failedAttempts: 0,
+      lockedUntil: null,
+    });
     await db.getRepository(AdminSessionEntity).delete({ userId: existing.id });
   } else {
-    await users.insert({ username, passwordHash: await hashPassword(password) });
+    await users.insert({
+      username,
+      passwordHash: await hashPassword(password),
+    });
   }
 
-  console.log(`${existing ? "Password reset for" : "Created"} "${username}". Password: ${password}`);
+  console.log(
+    `${existing ? "Password reset for" : "Created"} "${username}". Password: ${password}`,
+  );
   await db.destroy();
 }
 
