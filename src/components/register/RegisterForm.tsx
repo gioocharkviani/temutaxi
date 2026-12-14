@@ -8,6 +8,7 @@ import { fill } from "@/i18n/fill";
 import { brandsOf, MAX_YEAR, MIN_YEAR, modelsFor, type CarClass, type CarModel } from "@/data/car-classes";
 import { site } from "@/config/site";
 import { useCars } from "@/lib/use-cars";
+import { track } from "@/lib/analytics";
 import {
   effectiveTariff,
   emptyRegistration,
@@ -54,11 +55,21 @@ const inputClass = (invalid: boolean) =>
     invalid ? "border-danger" : "border-line"
   }`;
 
-/** Pre-fills the car when arriving from the "check your car" tool. */
-function initialValues(params: { get(name: string): string | null }): RegistrationValues {
+// The cities in the dictionaries, in the same order, as they appear in links: /register?city=batumi
+const CITY_SLUGS = ["tbilisi", "batumi", "kutaisi", "rustavi", "gori", "zugdidi", "poti", "telavi", "mtskheta", "khashuri"];
+
+/** The city as analytics reports it: its slug when it is one of the listed cities. */
+function citySlug(city: string, cities: string[]) {
+  const i = cities.findIndex((c) => c.toLowerCase() === city.trim().toLowerCase());
+  return i >= 0 ? CITY_SLUGS[i] : city.trim().slice(0, 40) || undefined;
+}
+
+/** Pre-fills the car when arriving from the "check your car" tool, and the city when arriving from a city page. */
+function initialValues(params: { get(name: string): string | null }, cities: string[]): RegistrationValues {
   // A referral link (/register?ref=599123456) fills in who referred the driver.
   const referrer = (params.get("ref") ?? "").replace(/[^\d+\s()-]/g, "").slice(0, 24);
-  const base = { ...emptyRegistration, "referrer-phone": referrer };
+  const city = cities[CITY_SLUGS.indexOf(params.get("city") ?? "")] ?? "";
+  const base = { ...emptyRegistration, "referrer-phone": referrer, city };
   // The checker sends names exactly as the car list spells them; the list itself arrives later.
   const brand = (params.get("brand") ?? "").trim().slice(0, 60);
   const model = (params.get("model") ?? "").trim().slice(0, 60);
@@ -85,7 +96,7 @@ export function RegisterForm({
   // Loaded by the browser, not sent with the page. Until it arrives, no car is known yet.
   const loaded = useCars();
   const cars = useMemo<CarModel[]>(() => loaded ?? [], [loaded]);
-  const [values, setValues] = useState(() => initialValues(params));
+  const [values, setValues] = useState(() => initialValues(params, t.cities));
   const [touched, setTouched] = useState<Partial<Record<RegistrationField, boolean>>>({});
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
@@ -108,7 +119,7 @@ export function RegisterForm({
   useEffect(() => {
     if (!done) return;
     return () => {
-      setValues(initialValues(params));
+      setValues(initialValues(params, t.cities));
       setTouched({});
       setSubmitted(false);
       setSendFailed(null);
@@ -190,6 +201,7 @@ export function RegisterForm({
         return;
       }
       setDone(true);
+      track("generate_lead", { city: citySlug(values.city, t.cities) });
       window.scrollTo({ top: 0 });
     } catch {
       setSendFailed({ kind: "network", yandex: null });

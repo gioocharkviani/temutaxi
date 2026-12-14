@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { RegisterDictionary } from "@/i18n/dictionaries/register-en";
+import { site } from "@/config/site";
 import { AppLinks } from "../AppLinks";
 import { Icon } from "../Icon";
 
@@ -16,7 +17,20 @@ export function SuccessMessage({ t, lang }: { t: RegisterDictionary; lang: Local
       <p role="status" className="mt-3 leading-relaxed text-muted">
         {t.success.body}
       </p>
-      <div className="mt-8 rounded-[24px] bg-surface-2 p-6 text-left">
+      <div className="mt-8 rounded-[24px] bg-dark p-6 text-left text-surface">
+        <p className="font-bold">{t.success.whatsappTitle}</p>
+        <p className="mt-1 text-sm leading-relaxed text-on-dark-muted">{t.success.whatsappBody}</p>
+        <a
+          href={site.whatsapp.href}
+          target="_blank"
+          rel="noopener"
+          className="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-brand px-6 font-semibold text-ink transition hover:bg-brand-hover sm:w-auto"
+        >
+          <Icon name="message" className="size-5" />
+          {t.success.whatsappButton}
+        </a>
+      </div>
+      <div className="mt-4 rounded-[24px] bg-surface-2 p-6 text-left">
         <p className="font-bold">{t.success.appsTitle}</p>
         <p className="mt-1 text-sm leading-relaxed text-muted">{t.success.appsBody}</p>
         <AppLinks t={t.apps} tone="light" className="mt-4" />

@@ -211,6 +211,14 @@ const ka: Dictionary = {
   promo: {
     close: "დახურვა",
   },
+  actionBar: {
+    label: "სწრაფი მოქმედებები",
+    register: "რეგისტრაცია",
+    call: "დარეკვა",
+    callLabel: "დაგვირეკეთ: +995 598 16 07 16",
+    whatsapp: "WhatsApp",
+    whatsappLabel: "მოგვწერეთ WhatsApp-ზე (იხსნება ახალ ჩანართში)",
+  },
   referral: {
     metaTitle: "რეფერალური ლინკი მძღოლებისთვის — TemuTaxi",
     metaDescription: "შექმენით რეფერალური ლინკი და QR კოდი და მოიწვიეთ მძღოლები TemuTaxi-ში.",

@@ -212,6 +212,14 @@ const ru: Dictionary = {
   promo: {
     close: "Закрыть",
   },
+  actionBar: {
+    label: "Быстрые действия",
+    register: "Регистрация",
+    call: "Позвонить",
+    callLabel: "Позвоните нам: +995 598 16 07 16",
+    whatsapp: "WhatsApp",
+    whatsappLabel: "Напишите нам в WhatsApp (откроется в новой вкладке)",
+  },
   referral: {
     metaTitle: "Реферальная ссылка для водителей — TemuTaxi",
     metaDescription: "Создайте реферальную ссылку и QR-код и приглашайте водителей в TemuTaxi.",

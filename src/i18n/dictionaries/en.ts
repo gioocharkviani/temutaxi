@@ -211,6 +211,14 @@ const en = {
   promo: {
     close: "Close",
   },
+  actionBar: {
+    label: "Quick actions",
+    register: "Register",
+    call: "Call",
+    callLabel: "Call us: +995 598 16 07 16",
+    whatsapp: "WhatsApp",
+    whatsappLabel: "Message us on WhatsApp (opens in a new tab)",
+  },
   referral: {
     metaTitle: "Referral link for drivers — TemuTaxi",
     metaDescription: "Create a referral link and QR code and invite drivers to TemuTaxi.",
