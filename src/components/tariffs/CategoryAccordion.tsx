@@ -1,10 +1,11 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { TariffsDictionary } from "@/i18n/dictionaries/tariffs-en";
 import { fill } from "@/i18n/fill";
 import { carClasses, type CarClass, type CarModel } from "@/data/car-classes";
 import { tariffs } from "@/data/tariffs";
+import { useCars } from "@/lib/use-cars";
 import { Icon } from "../Icon";
 
 const iconFor = (c: CarClass) => tariffs.find((t) => t.id === c)?.icon ?? "car";
@@ -21,7 +22,10 @@ export type AccordionText = {
   items: Record<CarClass, { name: string; tagline: string }>;
 };
 
-export function CategoryAccordion({ t, cars }: { t: AccordionText; cars: CarModel[] }) {
+/** `counts` comes with the page; the lists themselves are loaded by the browser, so the page stays small. */
+export function CategoryAccordion({ t, counts }: { t: AccordionText; counts: Record<CarClass, number> }) {
+  const box = useRef<HTMLDivElement>(null);
+  const cars: CarModel[] | null = useCars(box);
   const [open, setOpen] = useState<CarClass | null>("economy");
   const [query, setQuery] = useState("");
   const baseId = useId();
@@ -33,10 +37,10 @@ export function CategoryAccordion({ t, cars }: { t: AccordionText; cars: CarMode
   };
 
   return (
-    <div className="overflow-hidden rounded-[28px] border border-line bg-surface">
+    <div ref={box} className="overflow-hidden rounded-[28px] border border-line bg-surface">
       {carClasses.map((c, i) => {
         const isOpen = open === c;
-        const all = rowsFor(cars, c);
+        const all = isOpen && cars ? rowsFor(cars, c) : [];
         const q = query.trim().toLowerCase();
         // Lists can hold over a thousand rows, so only the open category goes on the page.
         const rows = !isOpen ? [] : q ? all.filter((r) => r.name.toLowerCase().includes(q)) : all;
@@ -69,7 +73,7 @@ export function CategoryAccordion({ t, cars }: { t: AccordionText; cars: CarMode
                   <span className="block truncate text-sm text-muted">{copy.tagline}</span>
                 </span>
                 <span className="hidden rounded-full bg-surface-2 px-3 py-1 text-xs font-semibold text-ink-2 sm:inline">
-                  {fill(m.count, { n: all.length })}
+                  {fill(m.count, { n: counts[c] })}
                 </span>
                 <span
                   className={`flex size-9 shrink-0 items-center justify-center rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -111,7 +115,11 @@ export function CategoryAccordion({ t, cars }: { t: AccordionText; cars: CarMode
                     </label>
                   </div>
 
-                  <div className="mt-4 max-h-[440px] overflow-y-auto rounded-2xl border border-line-soft">
+                  {/* While the list loads, the box keeps its full height so nothing below it moves. */}
+                  <div
+                    aria-busy={cars === null}
+                    className={`mt-4 overflow-y-auto rounded-2xl border border-line-soft ${cars === null ? "h-[440px] animate-pulse bg-surface-2" : "max-h-[440px]"}`}
+                  >
                     <table className="w-full border-collapse text-left text-sm">
                       <thead className="sticky top-0 z-10 bg-surface-2">
                         <tr>
@@ -126,7 +134,7 @@ export function CategoryAccordion({ t, cars }: { t: AccordionText; cars: CarMode
                             <td className="px-4 py-3 tabular-nums text-ink-2">{fill(m.fromYear, { year: r.from })}</td>
                           </tr>
                         ))}
-                        {rows.length === 0 && (
+                        {cars !== null && rows.length === 0 && (
                           <tr>
                             <td colSpan={2} className="px-4 py-8 text-center text-muted">
                               {m.noResults}

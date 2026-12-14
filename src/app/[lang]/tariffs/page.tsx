@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
-import { connection } from "next/server";
 import { Suspense } from "react";
-import { getCars } from "@/lib/cars";
+import { getPublicCarCounts } from "@/lib/public-data";
 import type { TariffsDictionary } from "@/i18n/dictionaries";
 import { hasLocale } from "@/i18n/config";
 import { getCarCheckDictionary, getDictionary, getTariffsDictionary } from "@/i18n/dictionaries";
@@ -23,11 +22,10 @@ import { SectionHead } from "@/components/landing/SectionHead";
 // Replace them with official figures (src/data/tariffs.ts and the tariffs dictionaries) before setting this to true.
 const SHOW_PRICES = false;
 
-/** Car lists per category, read from the database on the server. */
+/** Car lists per category. The page carries only the counts; the browser loads the lists. */
 async function CarLists({ t }: { t: TariffsDictionary }) {
-  await connection();
-  const cars = await getCars();
-  if (cars.length === 0) return null;
+  const counts = await getPublicCarCounts();
+  if (Object.values(counts).every((n) => n === 0)) return null;
 
   // Only what this component shows is sent to the browser.
   const text = {
@@ -42,7 +40,7 @@ async function CarLists({ t }: { t: TariffsDictionary }) {
         <p className="max-w-md text-muted">{t.models.lead}</p>
       </div>
       <div className="mt-10">
-        <CategoryAccordion t={text} cars={cars} />
+        <CategoryAccordion t={text} counts={counts} />
       </div>
     </section>
   );

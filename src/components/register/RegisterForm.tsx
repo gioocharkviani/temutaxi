@@ -5,8 +5,9 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { Locale } from "@/i18n/config";
 import type { RegisterDictionary } from "@/i18n/dictionaries/register-en";
 import { fill } from "@/i18n/fill";
-import { brandsOf, findCar, MAX_YEAR, MIN_YEAR, modelsFor, type CarClass, type CarModel } from "@/data/car-classes";
+import { brandsOf, MAX_YEAR, MIN_YEAR, modelsFor, type CarClass, type CarModel } from "@/data/car-classes";
 import { site } from "@/config/site";
+import { useCars } from "@/lib/use-cars";
 import {
   effectiveTariff,
   emptyRegistration,
@@ -54,17 +55,19 @@ const inputClass = (invalid: boolean) =>
   }`;
 
 /** Pre-fills the car when arriving from the "check your car" tool. */
-function initialValues(params: { get(name: string): string | null }, cars: CarModel[]): RegistrationValues {
+function initialValues(params: { get(name: string): string | null }): RegistrationValues {
   // A referral link (/register?ref=599123456) fills in who referred the driver.
   const referrer = (params.get("ref") ?? "").replace(/[^\d+\s()-]/g, "").slice(0, 24);
   const base = { ...emptyRegistration, "referrer-phone": referrer };
-  const car = findCar(cars, params.get("brand") ?? "", params.get("model") ?? "");
-  if (!car) return base;
+  // The checker sends names exactly as the car list spells them; the list itself arrives later.
+  const brand = (params.get("brand") ?? "").trim().slice(0, 60);
+  const model = (params.get("model") ?? "").trim().slice(0, 60);
+  if (!brand || !model) return base;
   const year = params.get("year") ?? "";
   return {
     ...base,
-    "car-make": car.brand,
-    "car-model": car.model,
+    "car-make": brand,
+    "car-model": model,
     "car-year": years.includes(year) ? year : "",
   };
 }
@@ -73,16 +76,16 @@ export function RegisterForm({
   t,
   names,
   lang,
-  cars,
 }: {
   t: RegisterDictionary;
   names: Record<CarClass, string>;
   lang: Locale;
-  /** Read from the database on the server and delivered with the page. */
-  cars: CarModel[];
 }) {
   const params = useSearchParams();
-  const [values, setValues] = useState(() => initialValues(params, cars));
+  // Loaded by the browser, not sent with the page. Until it arrives, no car is known yet.
+  const loaded = useCars();
+  const cars = useMemo<CarModel[]>(() => loaded ?? [], [loaded]);
+  const [values, setValues] = useState(() => initialValues(params));
   const [touched, setTouched] = useState<Partial<Record<RegistrationField, boolean>>>({});
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
@@ -105,14 +108,14 @@ export function RegisterForm({
   useEffect(() => {
     if (!done) return;
     return () => {
-      setValues(initialValues(params, cars));
+      setValues(initialValues(params));
       setTouched({});
       setSubmitted(false);
       setSendFailed(null);
       setDone(false);
       requestId.current = null;
     };
-    // Only leaving the page after success should reset; params and cars do not change while it is shown.
+    // Only leaving the page after success should reset; params do not change while it is shown.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [done]);
 

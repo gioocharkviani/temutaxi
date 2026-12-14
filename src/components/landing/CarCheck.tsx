@@ -1,13 +1,12 @@
 import type { Locale } from "@/i18n/config";
 import type { CarCheckDictionary } from "@/i18n/dictionaries/carcheck-en";
 import type { TariffsDictionary } from "@/i18n/dictionaries/tariffs-en";
-import { connection } from "next/server";
 import { carClasses, type CarClass } from "@/data/car-classes";
-import { getCars } from "@/lib/cars";
+import { getPublicCarCounts } from "@/lib/public-data";
 import { CarChecker } from "../CarChecker";
 import { SectionHead } from "./SectionHead";
 
-/** Read from the database on the server. Renders nothing until the car list has been downloaded. */
+/** Renders nothing until the car list has been downloaded. The list itself is loaded by the browser. */
 export async function CarCheck({
   t,
   tariffItems,
@@ -19,9 +18,8 @@ export async function CarCheck({
   lang: Locale;
   showTariffsLink?: boolean;
 }) {
-  await connection();
-  const cars = await getCars();
-  if (cars.length === 0) return null;
+  const counts = await getPublicCarCounts();
+  if (Object.values(counts).every((n) => n === 0)) return null;
 
   const names = Object.fromEntries(carClasses.map((c) => [c, tariffItems[c].name])) as Record<CarClass, string>;
 
@@ -32,7 +30,7 @@ export async function CarCheck({
         <p className="max-w-md text-muted">{t.lead}</p>
       </div>
       <div className="mt-10">
-        <CarChecker t={t} names={names} lang={lang} showTariffsLink={showTariffsLink} cars={cars} />
+        <CarChecker t={t} names={names} lang={lang} showTariffsLink={showTariffsLink} />
       </div>
     </section>
   );

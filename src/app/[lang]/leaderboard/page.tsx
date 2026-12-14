@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { notFound, redirect } from "next/navigation";
-import { connection } from "next/server";
 import { Suspense } from "react";
 import type { RatingSettings } from "@/db/entities";
 import { hasLocale, type Locale } from "@/i18n/config";
@@ -15,16 +14,15 @@ import { countdownRange, formatUpdated, periodLabel } from "@/components/rating/
 import { RatingList, RatingListSkeleton } from "@/components/rating/RatingList";
 import { RichText } from "@/components/RichText";
 import { getRatingText } from "@/lib/rating/content";
-import { getPublicTop, getRatingSettings, hasStoredPhones } from "@/lib/rating/service";
+import { getPublicLeaders, getPublicPhoneSearch, getPublicRatingSettings } from "@/lib/public-data";
 import { LeaderboardSearch } from "@/components/rating/LeaderboardSearch";
-import { searchLeaderboard } from "./actions";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/leaderboard">): Promise<Metadata> {
   const { lang } = await params;
   return hasLocale(lang) ? pageMetadata(lang, "rating") : {};
 }
 
-export default async function RatingPage({ params, searchParams }: PageProps<"/[lang]/leaderboard">) {
+export default async function RatingPage({ params }: PageProps<"/[lang]/leaderboard">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
@@ -40,7 +38,7 @@ export default async function RatingPage({ params, searchParams }: PageProps<"/[
       <SiteHeader lang={lang} nav={dict.nav} />
       <main id="main" tabIndex={-1} className="outline-none">
         <Suspense fallback={<div className="min-h-[70vh] animate-pulse bg-dark" />}>
-          <RatingContent lang={lang} t={dict.rating} searchParams={searchParams} />
+          <RatingContent lang={lang} t={dict.rating} />
         </Suspense>
       </main>
       <Footer lang={lang} t={dict.footer} nav={dict.nav} apps={dict.apps} />
@@ -48,23 +46,14 @@ export default async function RatingPage({ params, searchParams }: PageProps<"/[
   );
 }
 
-type SearchParams = PageProps<"/[lang]/leaderboard">["searchParams"];
-
-/** Everything here is read on the server for each request; the browser only receives the finished result. */
-async function RatingContent({ lang, t, searchParams }: { lang: Locale; t: Dictionary["rating"]; searchParams: SearchParams }) {
-  await connection();
-
-  const settings = await getRatingSettings().catch((error) => {
-    console.error("Rating unavailable", error);
-    return null;
-  });
+/** Read on the server and cached for a few minutes, so the page is the same static HTML for every visitor. */
+async function RatingContent({ lang, t }: { lang: Locale; t: Dictionary["rating"] }) {
+  const settings = await getPublicRatingSettings();
   // A turned-off rating has no page at all.
   if (!settings?.enabled) redirect(`/${lang}`);
 
   const text = getRatingText(settings, lang);
-  const { q } = await searchParams;
-  const query = (typeof q === "string" ? q : "").trim().slice(0, 60);
-  const phoneSearch = await hasStoredPhones().catch(() => false);
+  const phoneSearch = await getPublicPhoneSearch();
   const countdown = countdownRange(settings);
 
   return (
@@ -100,25 +89,26 @@ async function RatingContent({ lang, t, searchParams }: { lang: Locale; t: Dicti
           <div className="rounded-[20px] bg-brand-tint p-5 sm:p-6">
             <h2 className="text-xl font-bold tracking-tight">{t.searchTitle}</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-2">{phoneSearch ? t.searchLeadPhone : t.searchLead}</p>
-            <LeaderboardSearch
-              lang={lang}
-              initialQuery={query}
-              initialResult={query ? await searchLeaderboard(query) : null}
-              t={{
-                label: phoneSearch ? t.searchLabelPhone : t.searchLabel,
-                placeholder: phoneSearch ? t.searchPlaceholderPhone : t.searchPlaceholder,
-                button: t.searchButton,
-                tooShort: t.searchTooShort,
-                phoneShort: t.searchPhoneShort,
-                empty: t.searchEmpty,
-                more: t.searchMore,
-                unavailable: t.unavailable,
-                place: t.place,
-                inTop: t.inTop,
-                orders: t.orders,
-                searching: t.searching,
-              }}
-            />
+            {/* Same height as the search box, so nothing moves when it appears. */}
+            <Suspense fallback={<div className="mt-4 h-12 rounded-2xl bg-surface/70" />}>
+              <LeaderboardSearch
+                lang={lang}
+                t={{
+                  label: phoneSearch ? t.searchLabelPhone : t.searchLabel,
+                  placeholder: phoneSearch ? t.searchPlaceholderPhone : t.searchPlaceholder,
+                  button: t.searchButton,
+                  tooShort: t.searchTooShort,
+                  phoneShort: t.searchPhoneShort,
+                  empty: t.searchEmpty,
+                  more: t.searchMore,
+                  unavailable: t.unavailable,
+                  place: t.place,
+                  inTop: t.inTop,
+                  orders: t.orders,
+                  searching: t.searching,
+                }}
+              />
+            </Suspense>
           </div>
         </aside>
       </section>
@@ -136,10 +126,7 @@ async function RatingContent({ lang, t, searchParams }: { lang: Locale; t: Dicti
 }
 
 async function TopDrivers({ settings, t, lang }: { settings: RatingSettings; t: Dictionary["rating"]; lang: Locale }) {
-  const top = await getPublicTop(settings, settings.pageCount).catch((error) => {
-    console.error("Rating could not be read", error);
-    return null;
-  });
+  const top = await getPublicLeaders(settings.pageCount);
 
   if (!top) return <p className="rounded-2xl border border-line p-6 text-muted">{t.unavailable}</p>;
   if (top.rows.length === 0) return <p className="rounded-2xl border border-line p-6 text-muted">{t.empty}</p>;

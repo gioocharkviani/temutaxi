@@ -1,27 +1,22 @@
 import Link from "next/link";
-import { connection } from "next/server";
 import { Suspense } from "react";
 import type { RatingSettings } from "@/db/entities";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { fill } from "@/i18n/fill";
 import { getRatingText } from "@/lib/rating/content";
-import { getPublicTop, getRatingSettings } from "@/lib/rating/service";
+import { getPublicLeaders, getPublicRatingSettings } from "@/lib/public-data";
 import { Icon } from "../Icon";
 import { Countdown } from "../rating/Countdown";
 import { countdownRange, formatUpdated, periodLabel } from "../rating/period-label";
 import { RatingList, RatingListSkeleton } from "../rating/RatingList";
 
 /**
- * Short conditions and the top drivers, from the database. Renders nothing when the rating is off or the database is unavailable.
+ * Short conditions and the top drivers, from the database (cached for a few minutes, so the page stays static).
+ * Renders nothing when the rating is off or the database is unavailable.
  */
 export async function Rating({ t, lang }: { t: Dictionary["rating"]; lang: Locale }) {
-  await connection();
-
-  const settings = await getRatingSettings().catch((error) => {
-    console.error("Rating unavailable", error);
-    return null;
-  });
+  const settings = await getPublicRatingSettings();
   if (!settings?.enabled) return null;
 
   const text = getRatingText(settings, lang);
@@ -79,10 +74,7 @@ export async function Rating({ t, lang }: { t: Dictionary["rating"]; lang: Local
 }
 
 async function TopDrivers({ settings, t, lang }: { settings: RatingSettings; t: Dictionary["rating"]; lang: Locale }) {
-  const top = await getPublicTop(settings, settings.landingCount).catch((error) => {
-    console.error("Rating could not be read", error);
-    return null;
-  });
+  const top = await getPublicLeaders(settings.landingCount);
 
   if (!top) return <p className="self-center rounded-2xl bg-dark-2 p-6 text-on-dark-muted">{t.unavailable}</p>;
   if (top.rows.length === 0) return <p className="self-center rounded-2xl bg-dark-2 p-6 text-on-dark-muted">{t.empty}</p>;

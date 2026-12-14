@@ -12,6 +12,7 @@ import { getPeriodRange } from "./rating/period";
 import { phoneKey } from "./rating/ranking";
 import { isSyncDue, periodKey } from "./rating/schedule";
 import { getRatingSettings } from "./rating/service";
+import { refreshPublicData } from "./public-data";
 import { RATING_CATEGORIES } from "./rating/settings-schema";
 
 const STALE_MS = 30 * 60 * 1000;
@@ -137,6 +138,7 @@ export async function runRatingSync(jobId: number) {
     const archiveNote = archived === null ? "" : ` · პერიოდი დასრულდა: საბოლოო შედეგები შეინახა (${archived} მძღოლი)`;
 
     await finishJob(jobId, { status: "success", items: rows.size, message: `დამუშავდა ${seen.size} შეკვეთა${phoneNote}${archiveNote}` });
+    refreshPublicData("rating");
     await db.getRepository(JobRunEntity).delete({ type: "rating_sync", startedAt: LessThan(new Date(Date.now() - KEEP_RATING_JOBS_MS)) });
   } catch (error) {
     console.error("Rating update failed", error);
@@ -164,6 +166,7 @@ export async function runCarListUpdate(jobId: number) {
 
     const summary = AUTO_LIST_CITIES.map((city) => `${city}: ${lists[city].cars.length}`).join(", ");
     await finishJob(jobId, { status: "success", items, message: `${summary} · Yandex-ის განახლება: ${lists.tbilisi.lastUpdate}` });
+    refreshPublicData("cars");
   } catch (error) {
     console.error("Car list update failed", error);
     await finishJob(jobId, { status: "failed", message: explainFailure(error) }).catch(console.error);

@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
-import { connection } from "next/server";
-import { Suspense, type ComponentProps } from "react";
+import { Suspense } from "react";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary, getRegisterDictionary, getTariffsDictionary } from "@/i18n/dictionaries";
 import { carClasses, type CarClass } from "@/data/car-classes";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
 import { RegisterForm } from "@/components/register/RegisterForm";
-import { getCars } from "@/lib/cars";
-
-/** Reads the car list on the server, so the browser makes no request for it. */
-async function RegisterFormWithCars(props: Omit<ComponentProps<typeof RegisterForm>, "cars">) {
-  await connection();
-  return <RegisterForm {...props} cars={await getCars()} />;
-}
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/register">): Promise<Metadata> {
   const { lang } = await params;
@@ -52,7 +44,7 @@ export default async function RegisterPage({ params }: PageProps<"/[lang]/regist
           <div className="mt-10">
             {/* The form reads ?brand=&model=&year= from the car checker, so it renders in the browser. */}
             <Suspense fallback={<div className="h-[600px] animate-pulse rounded-[28px] bg-surface-3" />}>
-              <RegisterFormWithCars t={t} names={names} lang={lang} />
+              <RegisterForm t={t} names={names} lang={lang} />
             </Suspense>
           </div>
         </div>

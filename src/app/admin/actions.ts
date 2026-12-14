@@ -13,6 +13,7 @@ import { z } from "zod";
 import { promotionSchema } from "@/lib/promotion-schema";
 import { deletePromotion, getPromotion, savePromotion, setPromotionEnabled } from "@/lib/promotions";
 import { saveSeo, SEO_TAG } from "@/lib/seo";
+import { PUBLIC_TAGS } from "@/lib/public-data";
 import { SEO_PAGE_KEYS, seoSchema } from "@/lib/seo-schema";
 import { runCarListUpdate, runRatingSync, runRatingSyncIfDue, startJob } from "@/lib/jobs";
 import { deleteRegistration } from "@/lib/registrations";
@@ -85,6 +86,7 @@ export async function saveSettingsAction(_: SettingsState, form: FormData): Prom
   await saveRatingSettings({ ...values, periodStart: periodStart || null, periodEnd: periodEnd || null });
   // Turning the rating on or changing the period needs new numbers straight away; otherwise this does nothing.
   after(() => runRatingSyncIfDue(admin.username).catch(console.error));
+  updateTag(PUBLIC_TAGS.rating);
   revalidateAdmin();
   return { saved: true };
 }
@@ -101,6 +103,7 @@ export async function toggleDriverAction(form: FormData) {
       ? hiddenDriverIds.filter((id) => id !== driverId)
       : [...hiddenDriverIds, driverId],
   });
+  updateTag(PUBLIC_TAGS.rating);
   revalidateAdmin();
 }
 
@@ -123,6 +126,7 @@ export async function saveCarCityAction(form: FormData) {
   await requireAdmin();
   const city = text(form, "city");
   if ((AUTO_LIST_CITIES as readonly string[]).includes(city)) await saveCarListCity(city);
+  updateTag(PUBLIC_TAGS.cars);
   revalidateAdmin();
 }
 
@@ -147,6 +151,7 @@ export async function savePrivacyAction(_: PrivacyState, form: FormData): Promis
   }
 
   await savePrivacyContent(parsed.data);
+  updateTag(PUBLIC_TAGS.privacy);
   revalidateAdmin();
   return { saved: true };
 }
@@ -227,6 +232,7 @@ export async function savePromotionAction(_: PromotionState, form: FormData): Pr
   if (id !== null && !(await getPromotion(id))) return { errors: { name: "პრომოუშენი წაშლილია" } };
 
   await savePromotion(id, parsed.data);
+  updateTag(PUBLIC_TAGS.promotions);
   revalidateAdmin();
   redirect("/admin/promotions");
 }
@@ -236,6 +242,7 @@ export async function togglePromotionAction(form: FormData) {
   const id = Number(text(form, "id"));
   const promotion = Number.isInteger(id) && id > 0 ? await getPromotion(id) : null;
   if (promotion) await setPromotionEnabled(id, !promotion.enabled);
+  updateTag(PUBLIC_TAGS.promotions);
   revalidateAdmin();
 }
 
@@ -243,6 +250,7 @@ export async function deletePromotionAction(form: FormData) {
   await requireAdmin();
   const id = Number(text(form, "id"));
   if (Number.isInteger(id) && id > 0) await deletePromotion(id);
+  updateTag(PUBLIC_TAGS.promotions);
   revalidateAdmin();
 }
 

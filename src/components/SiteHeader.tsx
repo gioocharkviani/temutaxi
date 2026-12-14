@@ -1,8 +1,7 @@
-import { connection } from "next/server";
 import { Suspense } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import { getRatingSettings } from "@/lib/rating/service";
+import { getPublicRatingSettings } from "@/lib/public-data";
 import { Header } from "./Header";
 
 type Props = { lang: Locale; nav: Dictionary["nav"] };
@@ -17,7 +16,6 @@ export function SiteHeader(props: Props) {
 }
 
 async function HeaderWithRating(props: Props) {
-  await connection();
-  const settings = await getRatingSettings().catch(() => null);
+  const settings = await getPublicRatingSettings();
   return <Header {...props} showRating={Boolean(settings?.enabled)} />;
 }

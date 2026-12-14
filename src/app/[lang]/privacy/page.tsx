@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
-import { connection } from "next/server";
 import { Suspense } from "react";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { getDictionary, getPrivacyDictionary } from "@/i18n/dictionaries";
@@ -10,7 +9,7 @@ import { site } from "@/config/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { RichText, richTextHeadings } from "@/components/RichText";
 import { formatLongDate } from "@/components/rating/period-label";
-import { getPrivacyPage } from "@/lib/privacy";
+import { getPublicPrivacyPage } from "@/lib/public-data";
 import type { PrivacyDictionary } from "@/i18n/dictionaries/privacy-en";
 import { Footer } from "@/components/Footer";
 
@@ -54,10 +53,9 @@ export default async function PrivacyPage({ params }: PageProps<"/[lang]/privacy
   );
 }
 
-/** The text comes from the database, so it is read for each request. */
+/** The text comes from the database; it is cached and refreshed when the admin saves it. */
 async function PrivacyContent({ lang, t }: { lang: Locale; t: PrivacyDictionary }) {
-  await connection();
-  const { text, updatedAt } = await getPrivacyPage(lang);
+  const { text, updatedAt } = await getPublicPrivacyPage(lang);
 
   const body = fill(text.body, details(lang));
   const headings = richTextHeadings(body, "section");

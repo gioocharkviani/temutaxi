@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useMemo, useState, type ReactNode } from "react";
+import { useId, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
 import type { CarCheckDictionary } from "@/i18n/dictionaries/carcheck-en";
 import { fill } from "@/i18n/fill";
@@ -19,6 +19,7 @@ import {
 } from "@/data/car-classes";
 import { tariffs } from "@/data/tariffs";
 import { site } from "@/config/site";
+import { useCars } from "@/lib/use-cars";
 import { Icon, type IconName } from "./Icon";
 import { Combobox } from "./register/Combobox";
 
@@ -36,15 +37,15 @@ export function CarChecker({
   names,
   lang,
   showTariffsLink = false,
-  cars,
 }: {
   t: CarCheckDictionary;
   names: Record<CarClass, string>;
   lang: Locale;
   showTariffsLink?: boolean;
-  /** Read from the database on the server and delivered with the page. */
-  cars: CarModel[];
 }) {
+  const panel = useRef<HTMLDivElement>(null);
+  const loaded = useCars(panel);
+  const cars = useMemo<CarModel[]>(() => loaded ?? [], [loaded]);
   const [brand, setBrand] = useState("");
   const [model, setModel] = useState("");
   const [year, setYear] = useState("");
@@ -60,12 +61,13 @@ export function CarChecker({
     Boolean(typed.trim()) &&
     !options.some((o) => o.toLowerCase().includes(typed.trim().toLowerCase()));
   const notOnList =
-    offList(brands, brand) ||
+    loaded !== null &&
+    (offList(brands, brand) ||
     (models.length > 0 &&
       offList(
         models.map((m) => m.model),
         model,
-      ));
+      )));
   const okCount = results.filter((r) => r.ok).length;
 
   const reset = () => {
@@ -75,7 +77,7 @@ export function CarChecker({
   };
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
+    <div ref={panel} className="grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
       {/* Form */}
       <div className="relative rounded-[32px] bg-dark p-6 text-surface sm:p-8">
         {/* Only the glow is clipped: the suggestion lists must be able to leave the panel. */}
@@ -162,10 +164,10 @@ export function CarChecker({
       {/* Result */}
       <div
         aria-live="polite"
-        className="rounded-[32px] border border-line bg-surface p-6 sm:p-8"
+        className="flex min-h-[26rem] flex-col rounded-[32px] border border-line bg-surface p-6 sm:p-8"
       >
         {!complete ? (
-          <div className="flex h-full min-h-72 flex-col items-center justify-center rounded-3xl border-2 border-dashed border-line-soft px-6 py-10 text-center">
+          <div className="flex min-h-72 flex-1 flex-col items-center justify-center rounded-3xl border-2 border-dashed border-line-soft px-6 py-10 text-center">
             <span className="flex size-16 items-center justify-center rounded-2xl bg-surface-2 text-faint">
               <Icon name="search" className="size-8" />
             </span>

@@ -113,7 +113,7 @@ async function withNewPages(stored: SeoSettings): Promise<SeoSettings> {
 export async function getSeo(): Promise<SeoSettings> {
   "use cache";
   cacheTag(SEO_TAG);
-  cacheLife("minutes");
+  cacheLife("site");
 
   try {
     const db = await getDb();

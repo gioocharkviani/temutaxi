@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { searchLeaderboard, type SearchResult } from "@/app/[lang]/leaderboard/actions";
 import type { Locale } from "@/i18n/config";
@@ -25,22 +26,17 @@ const DELAY_MS = 300;
 const MIN_LENGTH = 3;
 
 /**
- * Shows the driver's place and orders while they type. The form still works without JavaScript:
- * it sends ?q= and the page renders the same result on the server.
+ * Shows the driver's place and orders while they type. A shared address with ?q= runs that search when the page opens;
+ * the page itself stays the same for every visitor, so it can be served as static HTML.
+ * Reads the address in the browser, so it must sit inside <Suspense>.
  */
-export function LeaderboardSearch({
-  lang,
-  t,
-  initialQuery,
-  initialResult,
-}: {
-  lang: Locale;
-  t: SearchText;
-  initialQuery: string;
-  initialResult: SearchResult | null;
-}) {
-  const [query, setQuery] = useState(initialQuery);
-  const [result, setResult] = useState(initialResult);
+export function LeaderboardSearch({ lang, t }: { lang: Locale; t: SearchText }) {
+  const params = useSearchParams();
+  const [shared] = useState(() => (params.get("q") ?? "").trim().slice(0, 60));
+  const [query, setQuery] = useState(shared);
+  const [result, setResult] = useState<SearchResult | null>(null);
+  // The query already searched, so typing does not repeat it.
+  const searched = useRef(shared);
   const [pending, startTransition] = useTransition();
   const latest = useRef(0);
 
@@ -60,12 +56,21 @@ export function LeaderboardSearch({
     });
   };
 
+  // A shared ?q= address searches once when the page opens.
+  useEffect(() => {
+    if (!shared) return;
+    const request = ++latest.current;
+    searchLeaderboard(shared).then((next) => {
+      if (request === latest.current) setResult(next);
+    });
+  }, [shared]);
+
   // Waits until typing pauses, so one request covers a whole word.
   useEffect(() => {
-    if (query.trim() === initialQuery.trim()) return;
+    if (query.trim() === searched.current) return;
+    searched.current = query.trim();
     const timer = setTimeout(() => run(query), DELAY_MS);
     return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [query]);
 
   return (
