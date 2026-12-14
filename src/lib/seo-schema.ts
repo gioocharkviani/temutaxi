@@ -9,6 +9,10 @@ export const SEO_PAGE_KEYS = [
   "rating",
   "referral",
   "privacy",
+  "contact",
+  "about",
+  "tbilisi",
+  "batumi",
 ] as const;
 
 const verificationCode = z
@@ -66,5 +70,9 @@ export const seoSchema = z.object({
     rating: seoPage,
     referral: seoPage,
     privacy: seoPage,
+    contact: seoPage,
+    about: seoPage,
+    tbilisi: seoPage,
+    batumi: seoPage,
   }),
 });

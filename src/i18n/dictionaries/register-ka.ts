@@ -1,3 +1,4 @@
+import type { PageSection } from "./pages-en";
 import type { RegisterDictionary } from "./register-en";
 
 const registerKa: RegisterDictionary = {
@@ -109,6 +110,16 @@ const registerKa: RegisterDictionary = {
     whatsappButton: "მიწერა WhatsApp-ზე",
     appsTitle: "შემდეგი ნაბიჯი: დააინსტალირეთ Yandex Pro",
     appsBody: "შეკვეთებს Yandex Pro-ს აპლიკაციაში მიიღებთ. დააინსტალირეთ ახლავე და შედით განაცხადში მითითებული ტელეფონის ნომრით.",
+  },
+  /** Text below the form. Body strings may hold [text](/path) links. */
+  info: {
+    // TODO(content): documents list (from the form fields), the 5 steps, what happens next, tariffs, questions
+    sections: [
+      { id: "documents", title: "რა გჭირდებათ რეგისტრაციისთვის", body: ["ფორმა ამ მონაცემებს ითხოვს."] },
+      { id: "steps", title: "რეგისტრაცია 5 ნაბიჯში", body: ["ფორმა 5 მოკლე ნაბიჯისგან შედგება."] },
+      { id: "after", title: "რა ხდება განაცხადის გაგზავნის შემდეგ", body: ["მენეჯერი ამოწმებს განაცხადს და გირეკავთ."] },
+    ] as PageSection[],
+    contact: "გაქვთ კითხვები? [დაგვიკავშირდით](/contact).",
   },
 };
 

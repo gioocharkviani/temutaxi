@@ -1,3 +1,4 @@
+import type { PageSection } from "./pages-en";
 import type { RegisterDictionary } from "./register-en";
 
 const registerRu: RegisterDictionary = {
@@ -109,6 +110,16 @@ const registerRu: RegisterDictionary = {
     whatsappButton: "Написать в WhatsApp",
     appsTitle: "Следующий шаг: установите Yandex Pro",
     appsBody: "Заказы приходят в приложение Yandex Pro. Установите его сейчас и войдите по номеру телефона из заявки.",
+  },
+  /** Text below the form. Body strings may hold [text](/path) links. */
+  info: {
+    // TODO(content): documents list (from the form fields), the 5 steps, what happens next, tariffs, questions
+    sections: [
+      { id: "documents", title: "Что нужно для регистрации", body: ["Форма запрашивает эти данные."] },
+      { id: "steps", title: "Регистрация за 5 шагов", body: ["Форма состоит из 5 коротких шагов."] },
+      { id: "after", title: "Что происходит после отправки заявки", body: ["Менеджер проверяет заявку и звонит вам."] },
+    ] as PageSection[],
+    contact: "Остались вопросы? [Свяжитесь с нами](/contact).",
   },
 };
 

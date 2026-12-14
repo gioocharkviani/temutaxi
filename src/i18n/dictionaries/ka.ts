@@ -22,6 +22,9 @@ const ka: Dictionary = {
     menu: "მენიუს გახსნა",
     close: "მენიუს დახურვა",
     language: "ენა",
+    about: "ჩვენ შესახებ",
+    tbilisi: "თბილისი",
+    batumi: "ბათუმი",
   },
   hero: {
     badge: "Yandex-ის ოფიციალური პარტნიორი საქართველოში",
@@ -250,6 +253,14 @@ const ka: Dictionary = {
       "განაცხადი ჩვენთან თქვენი რეფერალით ინახება. ეს ინფორმაცია Yandex-ს არ გადაეცემა.",
     ],
   },
+  whereWeWork: {
+    label: "სად ვმუშაობთ",
+    title: "თბილისი, ბათუმი და მთელი საქართველო",
+    // TODO(content): two or three sentences; drivers from other cities register online
+    text: "გაიარეთ რეგისტრაცია TemuTaxi-სთან საქართველოს ნებისმიერი ქალაქიდან.",
+    tbilisi: "ტაქსის მძღოლად მუშაობა თბილისში",
+    batumi: "ტაქსის მძღოლად მუშაობა ბათუმში",
+  },
   footer: {
     tagline:
       "Yandex-ის ოფიციალური პარტნიორი საქართველოში ტაქსის მძღოლების რეგისტრაციისთვის.",
@@ -261,6 +272,7 @@ const ka: Dictionary = {
     madeBy: "საიტი დაამზადა",
     navTitle: "ნავიგაცია",
     contactTitle: "კონტაქტი",
+    citiesTitle: "სად ვმუშაობთ",
   },
 };
 

@@ -17,6 +17,7 @@ import { Bonuses } from "@/components/landing/Bonuses";
 import { CarCheck } from "@/components/landing/CarCheck";
 import { FaqContact } from "@/components/landing/FaqContact";
 import { FinalCta } from "@/components/landing/FinalCta";
+import { WhereWeWork } from "@/components/landing/WhereWeWork";
 
 // The Bonuses section is kept in the project but hidden for now; set to true to show it again.
 const SHOW_BONUSES = false;
@@ -64,6 +65,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <CarCheck t={carCheck} tariffItems={tariffsDict.items} lang={lang} showTariffsLink />
           </Suspense>
         )}
+        <WhereWeWork t={dict.whereWeWork} lang={lang} />
         <FaqContact faq={dict.faq} contact={dict.contact} />
         <FinalCta t={dict.cta} apps={dict.apps} lang={lang} />
       </main>

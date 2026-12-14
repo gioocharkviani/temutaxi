@@ -13,6 +13,7 @@ import {
 import { defaultLocale, locales, type Locale } from "@/i18n/config";
 import {
   getDictionary,
+  getPagesDictionary,
   getPrivacyDictionary,
   getRegisterDictionary,
   getTariffsDictionary,
@@ -28,6 +29,10 @@ export const SEO_PAGE_PATHS: Record<SeoPageKey, string> = {
   rating: "/leaderboard",
   referral: "/referral",
   privacy: "/privacy",
+  contact: "/contact",
+  about: "/about",
+  tbilisi: "/cities/tbilisi",
+  batumi: "/cities/batumi",
 };
 
 /**
@@ -41,6 +46,10 @@ export const CONTENT_UPDATED: Record<SeoPageKey, string> = {
   rating: "2026-12-15",
   referral: "2026-12-15",
   privacy: "2026-12-15",
+  contact: "2026-12-15",
+  about: "2026-12-15",
+  tbilisi: "2026-12-15",
+  batumi: "2026-12-15",
 };
 
 const OG_LOCALES: Record<Locale, string> = {
@@ -52,11 +61,12 @@ const OG_LOCALES: Record<Locale, string> = {
 async function defaultTexts(
   lang: Locale,
 ): Promise<Record<SeoPageKey, SeoText>> {
-  const [dict, tariffs, register, privacy] = await Promise.all([
+  const [dict, tariffs, register, privacy, pages] = await Promise.all([
     getDictionary(lang),
     getTariffsDictionary(lang),
     getRegisterDictionary(lang),
     getPrivacyDictionary(lang),
+    getPagesDictionary(lang),
   ]);
   return {
     home: dict.meta,
@@ -71,16 +81,21 @@ async function defaultTexts(
       description: dict.referral.metaDescription,
     },
     privacy: privacy.meta,
+    contact: pages.contact.meta,
+    about: pages.about.meta,
+    tbilisi: pages.cities.tbilisi.meta,
+    batumi: pages.cities.batumi.meta,
   };
 }
 
 /** The visible H1 of each page: what a title or description left empty falls back to. */
 async function pageHeading(lang: Locale, page: SeoPageKey): Promise<string> {
-  const [dict, tariffs, register, privacy] = await Promise.all([
+  const [dict, tariffs, register, privacy, pages] = await Promise.all([
     getDictionary(lang),
     getTariffsDictionary(lang),
     getRegisterDictionary(lang),
     getPrivacyDictionary(lang),
+    getPagesDictionary(lang),
   ]);
   const headings: Record<SeoPageKey, string> = {
     home: `${dict.hero.title} ${dict.hero.titleAccent}`,
@@ -89,6 +104,10 @@ async function pageHeading(lang: Locale, page: SeoPageKey): Promise<string> {
     rating: DEFAULT_RATING_CONTENT[lang].pageTitle,
     referral: dict.referral.title,
     privacy: privacy.title,
+    contact: pages.contact.title,
+    about: pages.about.title,
+    tbilisi: pages.cities.tbilisi.title,
+    batumi: pages.cities.batumi.title,
   };
   return headings[page];
 }

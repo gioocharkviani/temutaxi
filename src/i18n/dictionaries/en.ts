@@ -22,6 +22,9 @@ const en = {
     menu: "Open menu",
     close: "Close menu",
     language: "Language",
+    about: "About us",
+    tbilisi: "Tbilisi",
+    batumi: "Batumi",
   },
   hero: {
     badge: "Official Yandex partner in Georgia",
@@ -250,6 +253,14 @@ const en = {
       "The application is stored with us as your referral. This is not sent to Yandex.",
     ],
   },
+  whereWeWork: {
+    label: "Where we work",
+    title: "Tbilisi, Batumi and all of Georgia",
+    // TODO(content): two or three sentences; drivers from other cities register online
+    text: "Register with TemuTaxi from any city in Georgia.",
+    tbilisi: "Taxi driver job in Tbilisi",
+    batumi: "Yandex Go driver in Batumi",
+  },
   footer: {
     tagline: "Official Yandex partner in Georgia for taxi driver registration.",
     /** {company} is replaced with the company name and ID */
@@ -261,6 +272,7 @@ const en = {
     madeBy: "Website by",
     navTitle: "Navigation",
     contactTitle: "Contact",
+    citiesTitle: "Where we work",
   },
 };
 

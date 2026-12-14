@@ -15,6 +15,12 @@ export function Footer({ lang, t, nav, apps }: { lang: Locale; t: Dictionary["fo
     { href: `/${lang}#steps`, label: nav.steps },
     { href: `/${lang}#faq`, label: nav.faq },
     { href: `/${lang}/referral`, label: nav.referral },
+    { href: `/${lang}/about`, label: nav.about },
+    { href: `/${lang}/contact`, label: nav.contact },
+  ];
+  const cities = [
+    { href: `/${lang}/cities/tbilisi`, label: nav.tbilisi },
+    { href: `/${lang}/cities/batumi`, label: nav.batumi },
   ];
 
   return (
@@ -43,6 +49,16 @@ export function Footer({ lang, t, nav, apps }: { lang: Locale; t: Dictionary["fo
                 <a href={l.href} className="transition hover:text-brand">
                   {l.label}
                 </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-sm font-semibold">{t.citiesTitle}</p>
+          <ul className="mt-4 space-y-2.5 text-sm text-on-dark-muted">
+            {cities.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="transition hover:text-brand">
+                  {l.label}
+                </Link>
               </li>
             ))}
           </ul>

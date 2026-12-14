@@ -22,6 +22,9 @@ const ru: Dictionary = {
     menu: "Открыть меню",
     close: "Закрыть меню",
     language: "Язык",
+    about: "О нас",
+    tbilisi: "Тбилиси",
+    batumi: "Батуми",
   },
   hero: {
     badge: "Официальный партнёр Яндекса в Грузии",
@@ -251,6 +254,14 @@ const ru: Dictionary = {
       "Заявка хранится у нас как ваш реферал. Эта информация не передаётся в Яндекс.",
     ],
   },
+  whereWeWork: {
+    label: "Где мы работаем",
+    title: "Тбилиси, Батуми и вся Грузия",
+    // TODO(content): two or three sentences; drivers from other cities register online
+    text: "Регистрация с TemuTaxi из любого города Грузии.",
+    tbilisi: "Работа водителем такси в Тбилиси",
+    batumi: "Работа таксистом в Батуми",
+  },
   footer: {
     tagline:
       "Официальный партнёр Яндекса в Грузии по регистрации водителей такси.",
@@ -262,6 +273,7 @@ const ru: Dictionary = {
     madeBy: "Сайт разработан",
     navTitle: "Навигация",
     contactTitle: "Контакты",
+    citiesTitle: "Где мы работаем",
   },
 };
 

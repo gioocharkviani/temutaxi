@@ -20,6 +20,10 @@ const PAGES: { key: SeoPageKey; label: string }[] = [
   { key: "rating", label: "ლიდერბორდი" },
   { key: "referral", label: "რეფერალური ლინკი" },
   { key: "privacy", label: "Privacy Policy" },
+  { key: "contact", label: "კონტაქტი" },
+  { key: "about", label: "ჩვენ შესახებ" },
+  { key: "tbilisi", label: "ქალაქი: თბილისი" },
+  { key: "batumi", label: "ქალაქი: ბათუმი" },
 ];
 
 const TITLE_LIMIT = 60;

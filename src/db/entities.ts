@@ -313,7 +313,7 @@ export const RegistrationEntity = new EntitySchema<Registration>({
 export type PrivacyText = { title: string; body: string };
 export type PrivacyContent = Record<"ka" | "en" | "ru", PrivacyText>;
 
-export type SeoPageKey = "home" | "tariffs" | "register" | "rating" | "referral" | "privacy";
+export type SeoPageKey = "home" | "tariffs" | "register" | "rating" | "referral" | "privacy" | "contact" | "about" | "tbilisi" | "batumi";
 export type SeoText = { title: string; description: string };
 export type SeoSettings = {
   siteUrl: string;

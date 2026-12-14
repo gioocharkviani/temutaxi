@@ -1,3 +1,4 @@
+import type { PageSection } from "./pages-en";
 const registerEn = {
   meta: {
     title: "Taxi Driver Registration Online in Georgia — TemuTaxi",
@@ -110,6 +111,16 @@ const registerEn = {
     whatsappButton: "Message on WhatsApp",
     appsTitle: "Next step: install Yandex Pro",
     appsBody: "You will receive orders in the Yandex Pro app. Install it now and sign in with the phone number from your application.",
+  },
+  /** Text below the form. Body strings may hold [text](/path) links. */
+  info: {
+    // TODO(content): documents list (from the form fields), the 5 steps, what happens next, tariffs, questions
+    sections: [
+      { id: "documents", title: "What you need to register", body: ["The form asks for these details."] },
+      { id: "steps", title: "Registration in 5 steps", body: ["The form has 5 short steps."] },
+      { id: "after", title: "What happens after you apply", body: ["Our manager checks your application and calls you."] },
+    ] as PageSection[],
+    contact: "Questions? [Contact us](/contact).",
   },
 };
 
