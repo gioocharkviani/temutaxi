@@ -28,8 +28,8 @@ const en = {
   },
   hero: {
     badge: "Official Yandex partner in Georgia",
-    title: "Drive with Yandex.",
-    titleAccent: "Start online today.",
+    title: "Register as a Yandex Taxi driver:",
+    titleAccent: "start today",
     lead: "Fast online registration for taxi drivers in Yandex Taxi, Yandex Go and Yandex Pro — in Tbilisi, Batumi and across Georgia.",
     primary: "Start registration",
     secondary: "Talk to a manager",
