@@ -7,6 +7,7 @@ import { getDictionary, getRegisterDictionary, getTariffsDictionary } from "@/i1
 import { carClasses, type CarClass } from "@/data/car-classes";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
+import { Breadcrumbs } from "@/components/StructuredData";
 import { RegisterForm } from "@/components/register/RegisterForm";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/register">): Promise<Metadata> {
@@ -32,6 +33,7 @@ export default async function RegisterPage({ params }: PageProps<"/[lang]/regist
       >
         {dict.nav.skip}
       </a>
+      <Breadcrumbs lang={lang} homeName={dict.nav.home} name={dict.nav.register} path="/register" />
       <SiteHeader lang={lang} nav={dict.nav} />
       <main id="main" tabIndex={-1} className="outline-none">
         <div className="mx-auto max-w-site px-4 pb-20 pt-8 sm:px-6 lg:px-8 lg:pb-28 lg:pt-12">

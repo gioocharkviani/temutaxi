@@ -8,6 +8,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { fill } from "@/i18n/fill";
 import { Footer } from "@/components/Footer";
+import { Breadcrumbs } from "@/components/StructuredData";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Countdown } from "@/components/rating/Countdown";
 import { countdownRange, formatUpdated, periodLabel } from "@/components/rating/period-label";
@@ -35,6 +36,7 @@ export default async function RatingPage({ params }: PageProps<"/[lang]/leaderbo
       >
         {dict.nav.skip}
       </a>
+      <Breadcrumbs lang={lang} homeName={dict.nav.home} name={dict.nav.rating} path="/leaderboard" />
       <SiteHeader lang={lang} nav={dict.nav} />
       <main id="main" tabIndex={-1} className="outline-none">
         <Suspense fallback={<div className="min-h-[70vh] animate-pulse bg-dark" />}>

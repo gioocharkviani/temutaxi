@@ -12,6 +12,7 @@ import { formatLongDate } from "@/components/rating/period-label";
 import { getPublicPrivacyPage } from "@/lib/public-data";
 import type { PrivacyDictionary } from "@/i18n/dictionaries/privacy-en";
 import { Footer } from "@/components/Footer";
+import { Breadcrumbs } from "@/components/StructuredData";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/privacy">): Promise<Metadata> {
   const { lang } = await params;
@@ -40,6 +41,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[lang]/privacy
       >
         {dict.nav.skip}
       </a>
+      <Breadcrumbs lang={lang} homeName={dict.nav.home} name={dict.footer.policy} path="/privacy" />
       <SiteHeader lang={lang} nav={dict.nav} />
       <main id="main" tabIndex={-1} className="outline-none">
         <div className="mx-auto max-w-site px-4 pb-20 pt-10 sm:px-6 lg:px-8 lg:pb-28 lg:pt-16">

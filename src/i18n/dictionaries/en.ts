@@ -8,6 +8,7 @@ const en = {
   },
   nav: {
     skip: "Skip to content",
+    home: "Home",
     roles: "Who it’s for",
     benefits: "Why us",
     steps: "How it works",

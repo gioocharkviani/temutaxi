@@ -1,14 +1,48 @@
+import { site } from "@/config/site";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import { getSeo } from "@/lib/seo";
+import { ORGANIZATION_ID, JsonLdScript, SITE_URL } from "../StructuredData";
 
-// What Google reads about the site. Company details are left out until the placeholders in config/site.ts are real.
-export async function JsonLd({ lang, faq }: { lang: string; faq: Dictionary["faq"] }) {
-  const { siteUrl, siteName } = await getSeo();
+const phone = site.phone.href.replace("tel:", "");
+
+/** The company behind the site; other pages refer to it by its @id. */
+export const organization = {
+  "@type": ["Organization", "EmploymentAgency"],
+  "@id": ORGANIZATION_ID,
+  name: site.name,
+  legalName: site.company.name.en,
+  url: SITE_URL,
+  logo: `${SITE_URL}/icon-512.png`,
+  identifier: site.company.id,
+  telephone: phone,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "41 David Guramishvili Ave",
+    addressLocality: "Tbilisi",
+    postalCode: "0178",
+    addressCountry: "GE",
+  },
+  areaServed: [
+    { "@type": "City", name: "Tbilisi" },
+    { "@type": "City", name: "Batumi" },
+    { "@type": "Country", name: "Georgia" },
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: phone,
+    contactType: "customer support",
+    availableLanguage: ["ka", "en", "ru"],
+  },
+  // TODO(owner): sameAs — add the social profile and Google Business Profile URLs.
+  // TODO(owner): openingHoursSpecification — add the office opening hours.
+};
+
+/** What Google reads about the site, on the home page. */
+export function JsonLd({ lang, faq }: { lang: string; faq: Dictionary["faq"] }) {
   const data = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: siteName, url: siteUrl, logo: `${siteUrl}/icon-512.png` },
-      { "@type": "WebSite", "@id": `${siteUrl}/#website`, name: siteName, url: siteUrl, inLanguage: lang, publisher: { "@id": `${siteUrl}/#organization` } },
+      organization,
+      { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: site.name, url: SITE_URL, inLanguage: lang, publisher: { "@id": ORGANIZATION_ID } },
       {
         "@type": "FAQPage",
         inLanguage: lang,
@@ -17,6 +51,5 @@ export async function JsonLd({ lang, faq }: { lang: string; faq: Dictionary["faq
     ],
   };
 
-  // "<" is escaped so that no text can close the script tag.
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
+  return <JsonLdScript data={data} />;
 }

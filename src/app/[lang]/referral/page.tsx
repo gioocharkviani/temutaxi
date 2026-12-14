@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
+import { Breadcrumbs } from "@/components/StructuredData";
 import { ReferralGenerator } from "@/components/ReferralGenerator";
 import { SiteHeader } from "@/components/SiteHeader";
 import { hasLocale } from "@/i18n/config";
@@ -27,6 +28,7 @@ export default async function ReferralPage({ params }: PageProps<"/[lang]/referr
       >
         {dict.nav.skip}
       </a>
+      <Breadcrumbs lang={lang} homeName={dict.nav.home} name={dict.nav.referral} path="/referral" />
       <SiteHeader lang={lang} nav={dict.nav} />
       <main id="main" tabIndex={-1} className="outline-none">
         <div className="mx-auto max-w-site px-4 pb-20 pt-10 sm:px-6 lg:px-8 lg:pb-28 lg:pt-16">

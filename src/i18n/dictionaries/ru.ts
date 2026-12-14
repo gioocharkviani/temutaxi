@@ -8,6 +8,7 @@ const ru: Dictionary = {
   },
   nav: {
     skip: "Перейти к содержимому",
+    home: "Главная",
     roles: "Для кого",
     benefits: "Почему мы",
     steps: "Как это работает",

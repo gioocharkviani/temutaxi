@@ -8,6 +8,7 @@ const ka: Dictionary = {
   },
   nav: {
     skip: "შინაარსზე გადასვლა",
+    home: "მთავარი",
     roles: "ვისთვის",
     benefits: "რატომ ჩვენ",
     steps: "როგორ მუშაობს",

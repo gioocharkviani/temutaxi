@@ -11,6 +11,7 @@ import { site } from "@/config/site";
 import { tariffs } from "@/data/tariffs";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
+import { Breadcrumbs } from "@/components/StructuredData";
 import { Icon } from "@/components/Icon";
 import { TariffExplorer } from "@/components/tariffs/TariffExplorer";
 import { TariffCompare } from "@/components/tariffs/TariffCompare";
@@ -68,6 +69,7 @@ export default async function TariffsPage({ params }: PageProps<"/[lang]/tariffs
       >
         {dict.nav.skip}
       </a>
+      <Breadcrumbs lang={lang} homeName={dict.nav.home} name={dict.nav.tariffs} path="/tariffs" />
       <SiteHeader lang={lang} nav={dict.nav} />
       <main id="main" tabIndex={-1} className="outline-none">
         {/* Hero */}
