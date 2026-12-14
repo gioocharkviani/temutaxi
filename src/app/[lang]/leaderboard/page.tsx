@@ -10,12 +10,12 @@ import { fill } from "@/i18n/fill";
 import { Footer } from "@/components/Footer";
 import { Breadcrumbs } from "@/components/StructuredData";
 import { SiteHeader } from "@/components/SiteHeader";
-import { Countdown } from "@/components/rating/Countdown";
-import { countdownRange, formatUpdated, periodLabel } from "@/components/rating/period-label";
+import { PeriodCountdown } from "@/components/rating/PeriodCountdown";
+import { formatUpdated, periodLabel } from "@/components/rating/period-label";
 import { RatingList, RatingListSkeleton } from "@/components/rating/RatingList";
 import { RichText } from "@/components/RichText";
 import { getRatingText } from "@/lib/rating/content";
-import { getPublicLeaders, getPublicPhoneSearch, getPublicRatingSettings } from "@/lib/public-data";
+import { getPublicLeaders, getPublicPhoneSearch, getPublicRatingSettings, getRatingRenderTime } from "@/lib/public-data";
 import { LeaderboardSearch } from "@/components/rating/LeaderboardSearch";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/leaderboard">): Promise<Metadata> {
@@ -56,7 +56,7 @@ async function RatingContent({ lang, t }: { lang: Locale; t: Dictionary["rating"
 
   const text = getRatingText(settings, lang);
   const phoneSearch = await getPublicPhoneSearch();
-  const countdown = countdownRange(settings);
+  const now = await getRatingRenderTime();
 
   return (
     <>
@@ -68,14 +68,14 @@ async function RatingContent({ lang, t }: { lang: Locale; t: Dictionary["rating"
           <dl className="mt-8 flex flex-wrap gap-3 text-sm">
             <div className="rounded-xl bg-dark-2 px-4 py-2.5">
               <dt className="inline text-on-dark-muted">{t.periodLabel}: </dt>
-              <dd className="inline font-semibold">{periodLabel(settings, t.rollingPeriod, lang)}</dd>
+              <dd className="inline font-semibold">{periodLabel(settings, t.rollingPeriod, lang, now, t.finished)}</dd>
             </div>
             <div className="rounded-xl bg-dark-2 px-4 py-2.5">
               <dt className="inline text-on-dark-muted">{t.minOrdersLabel}: </dt>
               <dd className="inline font-semibold">{settings.minOrders}</dd>
             </div>
           </dl>
-          {countdown && <Countdown from={countdown.from} to={countdown.to} t={t.countdown} className="mt-6" />}
+          <PeriodCountdown settings={settings} now={now} t={t.countdown} className="mt-6" />
         </div>
       </section>
 

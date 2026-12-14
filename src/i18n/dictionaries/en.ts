@@ -92,6 +92,7 @@ const en = {
   rating: {
     label: "Driver leaderboard",
     periodLabel: "Period",
+    finished: "finished",
     countdown: {
       endsIn: "Time left until the leaderboard ends",
       startsIn: "Time left until the leaderboard starts",

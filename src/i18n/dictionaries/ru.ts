@@ -92,6 +92,7 @@ const ru: Dictionary = {
   rating: {
     label: "Лидерборд водителей",
     periodLabel: "Период",
+    finished: "завершён",
     countdown: {
       endsIn: "До конца лидерборда осталось",
       startsIn: "До начала лидерборда осталось",

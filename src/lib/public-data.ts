@@ -35,6 +35,17 @@ export async function getPublicRatingSettings() {
   });
 }
 
+/**
+ * The time the cached rating was rendered. The page is static, so whether a fixed period has ended is decided
+ * with this time, never with each visitor's clock; it moves on whenever the rating is refreshed.
+ */
+export async function getRatingRenderTime() {
+  "use cache";
+  cacheTag(PUBLIC_TAGS.rating);
+  cacheLife("site");
+  return Date.now();
+}
+
 /** The top drivers of the current period, or null when they cannot be read. */
 export async function getPublicLeaders(count: number) {
   "use cache";

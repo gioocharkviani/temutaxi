@@ -5,10 +5,10 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { fill } from "@/i18n/fill";
 import { getRatingText } from "@/lib/rating/content";
-import { getPublicLeaders, getPublicRatingSettings } from "@/lib/public-data";
+import { getPublicLeaders, getPublicRatingSettings, getRatingRenderTime } from "@/lib/public-data";
 import { Icon } from "../Icon";
-import { Countdown } from "../rating/Countdown";
-import { countdownRange, formatUpdated, periodLabel } from "../rating/period-label";
+import { PeriodCountdown } from "../rating/PeriodCountdown";
+import { formatUpdated, periodLabel } from "../rating/period-label";
 import { RatingList, RatingListSkeleton } from "../rating/RatingList";
 
 /**
@@ -21,7 +21,7 @@ export async function Rating({ t, lang }: { t: Dictionary["rating"]; lang: Local
 
   const text = getRatingText(settings, lang);
   const showDrivers = settings.landingCount > 0;
-  const countdown = countdownRange(settings);
+  const now = await getRatingRenderTime();
 
   return (
     <section id="rating" aria-labelledby="rating-title" className="relative overflow-hidden bg-dark text-surface">
@@ -37,14 +37,14 @@ export async function Rating({ t, lang }: { t: Dictionary["rating"]; lang: Local
           <div className="mt-6 flex flex-wrap gap-2 text-sm">
             <p className="rounded-xl bg-dark-2 px-4 py-2.5">
               <span className="text-on-dark-muted">{t.periodLabel}: </span>
-              <strong className="font-semibold">{periodLabel(settings, t.rollingPeriod, lang)}</strong>
+              <strong className="font-semibold">{periodLabel(settings, t.rollingPeriod, lang, now, t.finished)}</strong>
             </p>
             {settings.lastSyncAt && (
               <p className="rounded-xl bg-dark-2 px-4 py-2.5 text-on-dark-muted">{fill(t.updated, { time: formatUpdated(settings.lastSyncAt, lang) })}</p>
             )}
           </div>
 
-          {countdown && <Countdown from={countdown.from} to={countdown.to} t={t.countdown} className="mt-6" />}
+          <PeriodCountdown settings={settings} now={now} t={t.countdown} className="mt-6" />
 
           <div className="mt-7 flex flex-wrap gap-3">
             <Link

@@ -96,6 +96,7 @@ const ka: Dictionary = {
   rating: {
     label: "მძღოლების ლიდერბორდი",
     periodLabel: "პერიოდი",
+    finished: "დასრულებული",
     countdown: {
       endsIn: "ლიდერბორდის დასრულებამდე დარჩა",
       startsIn: "ლიდერბორდის დაწყებამდე დარჩა",
